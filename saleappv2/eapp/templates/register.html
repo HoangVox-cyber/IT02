@@ -5,9 +5,15 @@
 {% block content %}
     <h1 class="text-center text-success mt-2">ĐĂNG KÝ NGƯỜI DÙNG</h1>
 
-    {% if err_msg %}
-    <div class="alert alert-danger">{{ err_msg }}</div>
+    {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
     {% endif %}
+  {% endwith %}
 
     <form method="post" action="/register" enctype="multipart/form-data">
         <div class="form-floating mb-3 mt-3">

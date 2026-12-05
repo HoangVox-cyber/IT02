@@ -1,7 +1,7 @@
 import math
 
-from flask import render_template, request, redirect
-from eapp import app, dao, login
+from flask import render_template, request, redirect, flash, session
+from eapp import app, dao, login, utils
 from flask_login import login_user, logout_user
 
 
@@ -42,16 +42,24 @@ def register_view():
 def register_process():
     password = request.form.get('password')
     confirm = request.form.get('confirm')
+    username = request.form.get('username')
 
-    err_msg = ''
     if not password or not confirm or password != confirm:
-        err_msg = 'Mật khẩu KHÔNG khớp!'
+        flash('Mật khẩu KHÔNG khớp!', 'danger')
+    elif dao.check_existing_username(username):
+        flash(f'Username {username} đã tồn tại!', 'danger')
     else:
-        dao.add_user() # xủ lý sau
+        data = request.form.copy()
+        del data['confirm']
 
-        return redirect('/login')
+        try:
+            dao.add_user(**data, avatar=request.files.get('avatar'))
 
-    return render_template('register.html', err_msg=err_msg)
+            return redirect('/login')
+        except Exception as ex:
+            flash('Thêm user bị lỗi, do: ' + str(ex))
+
+    return redirect('/register')
 
 
 @app.route('/logout')
@@ -59,10 +67,58 @@ def logout_view():
     logout_user()
     return redirect('/login')
 
+@app.route('/cart')
+def cart():
+    return render_template('cart.html')
+
+@app.route('/api/carts', methods=['post'])
+def add_to_cart():
+    cart = session.get('cart')
+    if not cart:
+        cart = {}
+
+    id = str(request.json.get('id'))
+    if id in cart:
+        cart[id]['quantity'] += 1
+    else:
+        cart[id] = {
+            'id': id,
+            'name': request.json.get('name'),
+            'price': request.json.get('price'),
+            'quantity': 1
+        }
+
+    session['cart'] = cart
+
+    return utils.count_cart(cart)
+
+@app.route('/api/carts/<product_id>', methods=['put'])
+def update_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        cart[product_id]['quantity'] = int(request.json.get('quantity', cart[product_id]['quantity']))
+        session['cart'] = cart
+
+    return utils.count_cart(cart)
+
+
+@app.route('/api/carts/<product_id>', methods=['delete'])
+def delete_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        del cart[product_id]
+        session['cart'] = cart
+
+    return utils.count_cart(cart)
+
+
 @app.context_processor
 def common_responses():
     return {
-        'categories': dao.load_categories()
+        'categories': dao.load_categories(),
+        'carts': utils.count_cart(session.get('cart'))
     }
 
 @login.user_loader

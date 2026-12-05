@@ -2,6 +2,7 @@ from eapp.models import Category, Product, User
 from eapp import app, db
 import hashlib
 from sqlalchemy import func
+import cloudinary.uploader
 
 
 def load_categories():
@@ -36,8 +37,20 @@ def count_products_by_cate():
     return (db.session.query(Category.id, Category.name, func.count(Product.id))
             .join(Product, Product.category_id==Category.id, isouter=True).group_by(Category.id).all())
 
+def check_existing_username(username):
+    return User.query.filter(User.username==username.strip()).first()
+
 def add_user(name, username, password, avatar):
-    pass
+    password = str(hashlib.md5(password.strip().encode('utf-8')).hexdigest())
+
+    u = User(name=name, username=username, password=password)
+
+    if avatar:
+        res = cloudinary.uploader.upload(avatar)
+        u.avatar = res['secure_url']
+
+    db.session.add(u)
+    db.session.commit()
 
 if __name__ == '__main__':
     with app.app_context():
