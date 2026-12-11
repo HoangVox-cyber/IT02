@@ -50,7 +50,7 @@ class LogoutView(AuthenticatedBaseView):
         return redirect('/admin')
 
 
-admin.add_view(AdminView(Category, db.session))
-admin.add_view(ProductView(Product, db.session))
+admin.add_view(AdminView(Category, db))
+admin.add_view(ProductView(Product, db))
 admin.add_view(StatsView(name='Thống kê'))
 admin.add_view(LogoutView(name='Đăng xuất'))
