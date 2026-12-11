@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from flask_admin.contrib.sqla import ModelView
 from flask_admin import BaseView, expose
 from wtforms.fields.numeric import FloatField
@@ -54,3 +55,11 @@ admin.add_view(AdminView(Category, db))
 admin.add_view(ProductView(Product, db))
 admin.add_view(StatsView(name='Thống kê'))
 admin.add_view(LogoutView(name='Đăng xuất'))
+=======
+from eapp import app
+from flask_admin import Admin
+from eapp.models import Category,Product
+
+admin = Admin(app=app, name="E-commerce'Admin")
+
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88

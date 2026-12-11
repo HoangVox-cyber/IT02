@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+<<<<<<< HEAD
 from flask_login import LoginManager
 import cloudinary
 
@@ -17,3 +18,12 @@ cloudinary.config(
     api_key='792844686918347',
     api_secret='T8ys_Z9zaKSqmKWa4K1RY6DXUJg'
 )
+=======
+
+app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://root:root@localhost/saledb?charset=utf8mb4"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = True
+app.config["PAGE_SIZE"]=4
+
+db = SQLAlchemy(app=app)
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88

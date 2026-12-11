@@ -1,5 +1,6 @@
 {% extends 'layout/base.html' %}
 
+<<<<<<< HEAD
 {% block title %}Đăng ký{% endblock %}
 
 {% block content %}
@@ -44,4 +45,31 @@
         <button class="btn btn-success">Đăng ký</button>
     </div>
 </form>
+=======
+{% block title %}Đăng kí{% endblock %}
+
+{% block content %}
+
+    <h1 class="text-center text-success mt-2">Đăng kí người dùng</h1>
+
+    <form method="post" action="/login">
+    <div class="form-floating mb-3 mt-3">
+        <input type="text" class="form-control" id="username" placeholder="Tên đăng kí" name="username">
+        <label for="username">Tên đăng kí</label>
+    </div>
+
+    <div class="form-floating mb-3 mt-3">
+        <input type="password" class="form-control" id="password" placeholder="Mật khẩu" name="password">
+        <label for="password">Mật khẩu</label>
+    </div>
+
+        <div class="form-floating mb-3 mt-3">
+        <input type="password" class="form-control" id="password" placeholder="Nhập lại mật khẩu" name="password">
+        <label for="password">Nhập lại mật khẩu</label>
+    </div>
+
+    <div class="form-floating mb-3 mt-3">
+        <button class="btn btn-success">Đăng kí</button>
+    </div>
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
 {% endblock %}

@@ -2,7 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+<<<<<<< HEAD
       <module fileurl="file://$PROJECT_DIR$/.idea/PhanMem.iml" filepath="$PROJECT_DIR$/.idea/PhanMem.iml" />
+=======
+      <module fileurl="file://$PROJECT_DIR$/.idea/bt3.iml" filepath="$PROJECT_DIR$/.idea/bt3.iml" />
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
     </modules>
   </component>
 </project>

@@ -3,6 +3,7 @@
 {% block title %}Đăng nhập{% endblock %}
 
 {% block content %}
+<<<<<<< HEAD
 <h1 class="text-center text-success mt-2">ĐĂNG NHẬP NGƯỜI DÙNG</h1>
 
 <form method="post" action="/login?next=/">
@@ -13,9 +14,26 @@
      <div class="form-floating mb-3 mt-3">
       <input type="password" class="form-control" id="password" placeholder="Mật khẩu" name="password" required />
       <label for="password">Mật khẩu</label>
+=======
+    <h1 class="text-center text-success mt-2">Đăng nhập người dùng</h1>
+
+    <form method="post" action="/login">
+    <div class="form-floating mb-3 mt-3">
+        <input type="text" class="form-control" id="username" placeholder="Tên đăng nhập" name="username">
+        <label for="username">Tên đăng nhập</label>
+    </div>
+
+    <div class="form-floating mb-3 mt-3">
+        <input type="password" class="form-control" id="password" placeholder="Mật khẩu" name="password">
+        <label for="password">Mật khẩu</label>
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
     </div>
     <div class="form-floating mb-3 mt-3">
         <button class="btn btn-success">Đăng nhập</button>
     </div>
+<<<<<<< HEAD
 </form>
+=======
+    </form>
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
 {% endblock %}

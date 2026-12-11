@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+<<<<<<< HEAD
   <component name="ProjectRootManager" version="2" project-jdk-name="D:\PhanMem\.venv" project-jdk-type="Python SDK" />
+=======
+  <component name="ProjectRootManager" version="2" project-jdk-name="D:\bt3\.venv" project-jdk-type="Python SDK" />
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
 </project>

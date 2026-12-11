@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 from eapp.models import Category, Product, User
 from eapp import app, db
 import hashlib
 from sqlalchemy import func
 import cloudinary.uploader
 
+=======
+from turtledemo.penrose import start
+
+from eapp.models import Category, Product
+from eapp import app
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
 
 def load_categories():
     return Category.query.order_by('id').all()
@@ -16,6 +23,7 @@ def load_products(kw=None, cate_id=None, page=1):
 
     if cate_id:
         query = query.filter(Product.category_id==int(cate_id))
+<<<<<<< HEAD
 
     page_size = app.config['PAGE_SIZE']
     start = (page - 1)*page_size
@@ -54,3 +62,12 @@ def add_user(name, username, password, avatar):
 if __name__ == '__main__':
     with app.app_context():
         print(count_products_by_category())
+=======
+    page_size = app.config['PAGE_SIZE']
+    start = (page - 1)*page_size
+
+    return query.order_by("id").slice(start, start + page_size).all()
+
+def count_products():
+    return Product.query.count()
+>>>>>>> ae29032ba0ce7042c11717173876dac6d21f0c88
